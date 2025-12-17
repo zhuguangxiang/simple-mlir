@@ -1,0 +1,6 @@
+cmake -G Ninja .. \
+    -DMLIR_DIR=/home/james/work/mlir-hello/thirdparty/llvm-project/build/lib/cmake/mlir \
+    -DLLVM_DIR=/home/james/work/mlir-hello/thirdparty/llvm-project/build/lib/cmake/llvm \
+    -DCMAKE_BUILD_TYPE=Debug
+
+ninja
