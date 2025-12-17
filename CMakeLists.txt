@@ -80,6 +80,7 @@ add_executable(my-compiler main.cpp)
 target_link_libraries(my-compiler PRIVATE
     MyDialectLib
     MLIRIR
+    MLIRParser
     MLIRArithDialect
     MLIRSupport
     MLIRSideEffectInterfaces

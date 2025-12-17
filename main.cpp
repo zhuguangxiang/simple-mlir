@@ -22,7 +22,8 @@ int main() {
   auto moduleOp = mlir::ModuleOp::create(loc);
   builder.setInsertionPointToEnd(moduleOp.getBody());
 
-  auto myType = mlir::my::CustomType::get(&context, 32);
+  auto myType = mlir::my::CustomType::get(&context, 64);
+  llvm::outs() << "myType: " << myType << "\n";
 
   // 4. 准备输入数据 (使用标准 i32 类型)
   mlir::Type i32Type = builder.getI32Type();
@@ -31,7 +32,6 @@ int main() {
   // 对应 IR: %0 = my.produce : !my.custom<64>
   auto produceOp = builder.create<mlir::my::ProduceOp>(loc, myType);
   mlir::Value customValue = produceOp.getRes();
-  moduleOp.print(llvm::outs());
 
   // 4. 【核心回答】使用自定义类型值作为参数创建 CustomOp
   // 对应 IR: my.print_custom %0 : !my.custom<64>
@@ -49,6 +49,15 @@ int main() {
                                       lhs,     // 第一个操作数 (lhs)
                                       rhs      // 第二个操作数 (rhs)
       );
+
+  // 创建 CustomInt: !my.custom_int<64>
+  auto myInt = mlir::my::CustomIntType::get(&context, 64);
+
+  // 创建 Object: !my.object<"Buffer">
+  auto myObj = mlir::my::ObjectType::get(&context, "Buffer");
+
+  llvm::outs() << "Custom Int: " << myInt << "\n";
+  llvm::outs() << "Object Type: " << myObj << "\n";
 
   // 6. 验证并打印 IR
   if (mlir::failed(mlir::verify(moduleOp))) {

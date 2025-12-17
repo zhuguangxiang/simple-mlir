@@ -47,3 +47,17 @@ def My_CustomOp : Op<My_Dialect, "print_custom"> {
   let arguments = (ins My_CustomType:$input);
   // let assemblyFormat = "$input attr-dict `:` type($input)";
 }
+
+// 1. 自定义整数类型
+def My_CustomInt : My_Type<"CustomInt", "custom_int"> {
+  let summary = "带有自定义属性的整数";
+  let parameters = (ins "int":$width);
+  let assemblyFormat = "`<` $width `>`";
+}
+
+// 2. 自定义对象类型
+def My_Object : My_Type<"Object", "object"> {
+  let summary = "对象类型";
+  let parameters = (ins StringRefParameter<"对象名称">:$name);
+  let assemblyFormat = "`<` $name `>`";
+}
